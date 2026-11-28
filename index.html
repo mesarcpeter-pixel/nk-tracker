@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikola: mapa firiem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff0f6;--card:#fff;--ink:#4a1d36;--mute:#8a5a74;--line:#f6cfe1;--acc:#e64f97;--acc2:#ff8fc2;--deep:#c2337a;--g:#22a06b;--y:#f2a516;--w:#b9a4b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip;
+background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M30 38c-4-7-15-5-15 3 0 7 15 14 15 14s15-7 15-14c0-8-11-10-15-3z' fill='%23ffd3e6'/%3E%3Cpath d='M90 92c-3-5-11-4-11 2 0 5 11 10 11 10s11-5 11-10c0-6-8-7-11-2z' fill='%23ffe0ee'/%3E%3C/svg%3E")}
+h1,h2{font-family:"Baloo 2",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1260px;margin:0 auto}
+.top{background:linear-gradient(135deg,#ff9fcb,#e64f97 70%,#c2337a);color:#fff;border-radius:0 0 40px 40px;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+.top h1{font-size:clamp(30px,4.6vw,52px);font-weight:800}
+.top p{color:#fff3f9;max-width:720px;margin:12px 0 0;font-size:17px}
+.pets svg{width:100%;height:auto;max-height:260px;filter:drop-shadow(0 8px 18px rgba(120,0,60,.25))}
+.matrix{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(5,minmax(0,1fr));gap:3px;margin-top:26px;background:rgba(255,255,255,.35);border-radius:18px;overflow:hidden}
+.matrix>div{background:rgba(255,255,255,.88);color:var(--ink);padding:9px 12px;font-size:14px}
+.matrix .h{color:var(--deep);font-size:13px;font-weight:700;background:#fff}
+.matrix .n{font:800 22px "Baloo 2",sans-serif;text-align:right;color:var(--deep)}
+.dots{display:flex;gap:4px;justify-content:flex-end;margin-top:2px;flex-wrap:wrap}
+.d{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.d.g{background:var(--g)}.d.y{background:var(--y)}.d.w{background:var(--w)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#fff}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pipe span{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;font-size:13px}.pipe b{margin-left:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar input,.bar select{font:16px "Nunito",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-height:46px}
+.bar input{flex:1 1 220px}
+.pet{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 16px 5px 6px;min-height:46px;font:700 15px "Nunito",sans-serif;cursor:pointer;transition:transform .15s}
+.pet:hover{transform:translateY(-2px) rotate(-1deg);border-color:var(--acc2)}
+.pet svg{width:34px;height:34px;flex:none}
+.pet[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.pet.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.pet:focus-visible,.bar input:focus-visible,.bar select:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+.tw{overflow-x:auto;border-radius:22px;box-shadow:0 10px 30px rgba(230,79,151,.15)}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+.tw table{min-width:1220px}
+th{text-align:left;font:700 13px "Nunito",sans-serif;color:var(--deep);padding:12px;border-bottom:2px solid var(--line);background:#fff7fb}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#fffafc}
+.firm{font-weight:700}
+.firm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.uv{display:inline-block;font:800 12px "Nunito",sans-serif;letter-spacing:.04em;padding:3px 9px;border-radius:999px;margin-top:6px;white-space:nowrap}
+.uv.PT{background:#22a06b;color:#fff}.uv.FT{background:#4a1d36;color:#fff}.uv.FTPT{background:linear-gradient(90deg,#4a1d36 50%,#22a06b 50%);color:#fff}.uv.NA{background:#f1e6ec;color:var(--mute)}
+.st{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px}
+.warn{display:block;color:#b4235f;font-weight:700;font-size:13px;margin-top:4px}
+td a{color:var(--deep);overflow-wrap:anywhere}
+.pp{margin-bottom:6px}.pp small{display:block;color:var(--mute);font-size:13px}
+.none{color:var(--w)}
+.cp{display:block;font:14px "Nunito",sans-serif;color:var(--deep);background:#fff4f9;border:1.5px dashed var(--acc2);border-radius:10px;padding:4px 8px;margin:3px 0;cursor:copy;text-align:left;overflow-wrap:anywhere}
+.cp:hover{background:#ffe4f1}.cp.ok{border-style:solid;border-color:var(--g)}
+.mnote{display:block;color:var(--mute);font-size:12px}
+.crm{display:grid;gap:6px;min-width:190px}
+.crm select,.crm input,.crm textarea{font:14px "Nunito",sans-serif;padding:6px 9px;border:2px solid var(--line);border-radius:12px;background:#fffafc;color:var(--ink);width:100%}
+.crm textarea{min-height:54px;resize:vertical}
+.crm .sv{font-size:12px;color:var(--mute);min-height:1em}
+.crm[data-s=oslovena] select{border-color:var(--acc)}.crm[data-s=pohovor] select,.crm[data-s=ponuka] select{border-color:var(--g);font-weight:700}.crm[data-s=zamietnuta] select{opacity:.6}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+h2{font-size:clamp(22px,2.6vw,30px);margin:34px 0 8px;color:var(--deep)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.out div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+.out b{display:block}
+.priv{background:var(--card);border:2px dashed var(--acc2);border-radius:18px;padding:14px 18px;margin-top:18px;font-size:15px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.pets{max-width:360px}}
+@media(max-width:600px){.matrix{grid-template-columns:minmax(0,1.6fr) repeat(5,minmax(0,1fr))}.matrix div{padding:7px 6px;font-size:12px}.tw table{min-width:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;margin-inline-start:-8em;width:7.5em;font-weight:700;color:var(--deep);font-size:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.documentElement,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="dog" viewBox="0 0 64 64"><ellipse cx="14" cy="30" rx="9" ry="15" fill="#c98b5e" transform="rotate(18 14 30)"/><ellipse cx="50" cy="30" rx="9" ry="15" fill="#c98b5e" transform="rotate(-18 50 30)"/><circle cx="32" cy="34" r="20" fill="#f2c79b"/><ellipse cx="32" cy="43" rx="10" ry="7" fill="#fff3e6"/><circle cx="25" cy="31" r="2.8" fill="#3a2130"/><circle cx="39" cy="31" r="2.8" fill="#3a2130"/><ellipse cx="32" cy="39" rx="3.6" ry="2.6" fill="#3a2130"/><path d="M28 44q4 4 8 0" stroke="#3a2130" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="38" r="3" fill="#ff9fc6" opacity=".7"/><circle cx="44" cy="38" r="3" fill="#ff9fc6" opacity=".7"/><path d="M26 15q6-6 12 0q-6 3-12 0z" fill="#ff6fae"/><path d="M32 14c-1.5-2.5-5-1.8-5 .8 0 2.2 5 4.4 5 4.4s5-2.2 5-4.4c0-2.6-3.5-3.3-5-.8z" fill="#fff"/></symbol>
+<symbol id="cat" viewBox="0 0 64 64"><path d="M14 30 L16 8 L30 20 Z" fill="#9a9aa8"/><path d="M50 30 L48 8 L34 20 Z" fill="#9a9aa8"/><path d="M17 26 L18 13 L26 20 Z" fill="#ffb3d1"/><path d="M47 26 L46 13 L38 20 Z" fill="#ffb3d1"/><circle cx="32" cy="35" r="20" fill="#c4c4d0"/><circle cx="25" cy="32" r="3" fill="#3a2130"/><circle cx="39" cy="32" r="3" fill="#3a2130"/><path d="M30 38h4l-2 2.4z" fill="#ff6fae"/><path d="M32 40.4q-3 3-5 1M32 40.4q3 3 5 1" stroke="#3a2130" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M14 38h8M14 42l8-1.5M50 38h-8M50 42l-8-1.5" stroke="#7a7a88" stroke-width="1.2" stroke-linecap="round"/><circle cx="20" cy="39" r="3" fill="#ff9fc6" opacity=".7"/><circle cx="44" cy="39" r="3" fill="#ff9fc6" opacity=".7"/></symbol>
+</defs>
+</svg>
+<header class="band top"><div class="wrap">
+<div class="hero">
+<div>
+<h1 id="ttl">Nikola: mapa firiem s kontaktmi na vedenie a HR</h1>
+<p>Košice alebo plný home office, TPP na 4 hodiny. Mimo hry: SZČO a dohody, predaj cez telefón, platenie len za čas na hovore. Kontakty overené k 28. 11. 2026 cez Profesiu, Obchodný register, výročné správy a weby firiem.</p>
+</div>
+<div class="pets" aria-hidden="true">
+<svg viewBox="0 0 420 260">
+<g transform="translate(30 30)">
+<path d="M20 120q0-40 70-40t70 40v90H20z" fill="#ff8fc2"/>
+<g fill="#fff"><path d="M50 140c-2-4-9-3-9 2 0 4 9 8 9 8s9-4 9-8c0-5-7-6-9-2z"/><path d="M110 170c-2-4-9-3-9 2 0 4 9 8 9 8s9-4 9-8c0-5-7-6-9-2z"/><path d="M75 190c-2-3-7-2-7 1.5 0 3 7 6 7 6s7-3 7-6c0-3.5-5-4.5-7-1.5z"/><path d="M128 125c-2-3-7-2-7 1.5 0 3 7 6 7 6s7-3 7-6c0-3.5-5-4.5-7-1.5z"/></g>
+<path d="M90 82l-16 18h32z" fill="#ffd3e6"/>
+<use href="#dog" x="20" y="-30" width="140" height="140"/>
+</g>
+<g transform="translate(210 40)">
+<path d="M20 120q0-40 70-40t70 40v80H20z" fill="#ff9fcb"/>
+<g fill="#fff"><path d="M48 150c-2-4-9-3-9 2 0 4 9 8 9 8s9-4 9-8c0-5-7-6-9-2z"/><path d="M118 145c-2-4-9-3-9 2 0 4 9 8 9 8s9-4 9-8c0-5-7-6-9-2z"/><path d="M85 180c-2-3-7-2-7 1.5 0 3 7 6 7 6s7-3 7-6c0-3.5-5-4.5-7-1.5z"/></g>
+<path d="M90 82l-16 18h32z" fill="#ffd3e6"/>
+<use href="#cat" x="20" y="-32" width="140" height="140"/>
+</g>
+<g fill="#fff" opacity=".85"><path d="M200 30c-3-6-13-4-13 3 0 6 13 12 13 12s13-6 13-12c0-7-10-9-13-3z"/><path d="M395 120c-2-4-9-3-9 2 0 4 9 8 9 8s9-4 9-8c0-5-7-6-9-2z"/><path d="M12 40c-2-4-9-3-9 2 0 4 9 8 9 8s9-4 9-8c0-5-7-6-9-2z"/></g>
+</svg>
+</div>
+</div>
+<div class="matrix" id="mx"></div>
+<div class="pipe" id="pipe"></div>
+<div class="legend"><span><i class="d g"></i>nabera, relevantný inzerát za 3 mesiace</span><span><i class="d y"></i>nabera, ale iná pozícia alebo starší inzerát</span><span><i class="d w"></i>inzerát nenájdený</span></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="bar">
+<input id="q" type="search" placeholder="Hľadať firmu alebo meno" aria-label="Hľadať">
+<select id="seg" aria-label="Segment"></select>
+<select id="uvs" aria-label="Úväzok"><option value="">Každý úväzok</option><option value="PT">PART TIME v inzeráte</option><option value="FT">iba FULL TIME</option></select>
+<button class="pet" data-f="st" data-v="g" aria-pressed="false"><svg><use href="#dog"/></svg>Iba nabera</button>
+<select id="ps" aria-label="Môj postup"><option value="">Každý postup</option></select>
+<button class="pet solid" id="csv" hidden><svg><use href="#cat"/></svg>Export CSV</button>
+<button class="pet" id="bak"><svg><use href="#dog"/></svg>Záloha</button>
+<label class="pet" style="cursor:pointer"><svg><use href="#cat"/></svg>Obnoviť<input id="res" type="file" accept=".json" hidden></label>
+<span class="count" id="cnt"></span>
+</div>
+<div class="tw"><table class="stack"><thead><tr><th>Firma</th><th>Stav</th><th>CEO / vedenie</th><th>HR / nábor</th><th>Mail</th><th>Signál náboru</th><th>Môj postup</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="priv">🐾 Tvoj postup, dátumy a poznámky sa ukladajú iba v tomto prehliadači. Nikto iný ich nevidí. Verejný je len zoznam firiem a kontaktov. Na prenos do iného zariadenia použi Záloha a Obnoviť.</div>
+<p class="note">Mail: <b>✔ overený</b> = adresu alebo formát zverejnila samotná firma. Kde formát overiť nejde, je uvedená všeobecná adresa firmy alebo odkaz na reakciu cez inzerát. Úväzok je podľa inzerátu, 4 hodiny treba vždy dohodnúť priamo.</p>
+
+<h2>Vyradené pre no-go</h2>
+<div class="out" id="out"></div>
+</div></main>
+
+<script>
+{
+const S={1:"1 Fundraising a starostlivosť o darcov",2:"2 F2F a komunitné projekty",3:"3 Zákaznícka podpora Košice",4:"4 Remote zákaznícka podpora SK",5:"5 Verejný a kultúrny sektor Košice",6:"6 HR podpora a nábor",7:"7 Personálne agentúry"};
+const P_="https://www.profesia.sk/praca/";
+const OR=n=>"https://www.orsr.sk/hladaj_subjekt.asp?OBMENO="+encodeURIComponent(n)+"&PF=0&R=on";
+const R=[
+{seg:1,typ:"Nezisková",n:"Človek v ohrození, n.o.",loc:"Bratislava, telefundraising z domu",st:"y",uv:"NA",sig:"Jej bývalý zamestnávateľ (telefundraising 2024 až 2025). Na Profesii bol inzerát Vedúci/a telefundraisingu, práca z domu, teraz neaktívny. Osloviť priamo ako známa tvár.",
+ ceo:["Andrea Najvirtová","riaditeľka","https://clovekvohrozeni.sk/wp-content/uploads/2026/07/TS_Clovek-v-ohrozeni_Pocas-cesty-na-Ukrajinu-zasiahol-ubytovanie-timu-organizacie-Clovek-v-ohrozeni-rusky-dron.pdf"],hr:[],
+ mail:["andrea.najvirtova@clovekvohrozeni.sk"],mn:"✔ formát meno.priezvisko overený na adrese zverejnenej organizáciou"},
+{seg:1,typ:"Nezisková",n:"Liga proti rakovine",loc:"Košice, Centrum pomoci",st:"w",uv:"NA",sig:"Inzerát nenájdený. Má Centrum pomoci v Košiciach a veľké zbierky (Deň narcisov), donor care sedí na jej profil.",
+ ceo:["Ing. Eva Kováčová","výkonná riaditeľka","https://kanianka.sk/wp-content/uploads/2026/04/Tlacova-sprava-Den-narcisov-2026.pdf"],hr:[],mail:[],mn:"formát neoverený, kontakt cez lpr.sk"},
+{seg:1,typ:"Nezisková",n:"Úsmev ako dar",loc:"Košice, Kováčska 17",st:"w",uv:"NA",sig:"Inzerát nenájdený. Košická pobočka, darcovské programy.",ceo:null,hr:[],mail:[],mn:"kontakt cez usmevakodar.sk"},
+{seg:1,typ:"Nezisková",n:"DORKA, n.o.",loc:"Košice, Hemerkova 28",st:"y",uv:"FTPT",sig:"Nabera, ale iné pozície: pomocný prevádzkový pracovník (24. 11.), sociálny pracovník.",link:P_+"dorka-n-o/O5394834",
+ ceo:["Ing. Jolana Šuleková","riaditeľka, štatutárka","https://crz.gov.sk//data/att/1975709_dokument1.pdf"],hr:[["Ing. Martina Deliová","kontakt na inzeráte",P_+"dorka-n-o/O5394834"]],
+ mail:["riaditelka@centrumdorka.sk"],mn:"✔ zverejnila samotná n.o."},
+{seg:1,typ:"Nezisková",n:"Nadácia DEDO",loc:"Košice, Hemerkova 28",st:"y",uv:"PT",sig:"Nabera, ale iné pozície: sestra na skrátený úväzok, líder/ka zariadenia (11/2026). Sociálne inovácie, potrebuje fundraising.",link:P_+"nadacia-dedo/O5392409",
+ ceo:["JUDr. Isabel Zamalloa","správkyňa nadácie (podľa zmluvy, aktuálnosť over)","https://crz.gov.sk//data/att/3221423.pdf"],hr:[["Ing. Zuzana Chytilová","kontakt na inzeráte",P_+"nadacia-dedo/O5392409"]],
+ mail:["chytilova@nadaciadedo.sk","zamalloa@nadaciadedo.sk"],mn:"✔ formát priezvisko@ overený (nadácia zverejnila adresu správkyne)"},
+{seg:1,typ:"Nezisková",n:"Arcidiecézna charita Košice",loc:"Košice, Masarykova 19",st:"w",uv:"NA",sig:"Inzerát nenájdený. Veľká charita s darcami a zbierkami na východe.",ceo:null,hr:[],mail:[],mn:"kontakt cez charita-ke.sk"},
+{seg:2,typ:"Nezisková",n:"Dobrovoľnícke centrum Košického kraja, n.o.",loc:"Košice, Nám. Maratónu mieru",st:"w",uv:"NA",sig:"Inzerát nenájdený. Koordinácia dobrovoľníkov v kraji, nadväzuje na jej vedenie terénnych tímov.",
+ ceo:["Ing. Róbert Gima","riaditeľ","https://www.crz.gov.sk//data/att/5802183.pdf"],hr:[],mail:[],mn:"formát neoverený"},
+{seg:2,typ:"Nezisková",n:"Bezpečný prístav, o.z.",loc:"Košice, Kaspická 3",st:"w",uv:"NA",sig:"Inzerát nenájdený. Prevencia a práca so školami, blízke jej pedagogike.",
+ ceo:["Ing. Natália Liptáková","kontaktná osoba","https://nks.gov.sk/wp-content/uploads/2026/02/KE_Zbierka-POA_2026_januar.pdf"],hr:[],mail:["info@bezpecnypristav.sk"],mn:"✔ všeobecná, zverejnená o.z."},
+{seg:3,typ:"Korporát",n:"Alza.sk",loc:"Košice",st:"g",uv:"FT",sig:"Konzultant/ka zákazníckej linky, Košice (28. 10.).",link:P_+"alza-sk/O5126753",
+ ceo:["Mgr. Andrea Slaná","konateľka",OR("Alza.sk")],hr:[],mail:["kariera@alza.cz"],mn:"✔ všeobecná náborová adresa Alzy"},
+{seg:3,typ:"Korporát",n:"DERTOUR SK",loc:"Košice, Moldavská cesta 10b",st:"g",uv:"FT",sig:"Vedúci/a call centra SK+HU, občas home office (23. 11.). Líderská pozícia, sedí na jej vedenie tímu.",w:"HU trh, over potrebu maďarčiny",link:P_+"dertour-sk/O5393879",
+ ceo:["Jiří Jelínek","predseda predstavenstva",OR("DERTOUR SK")],hr:[["Jana Mikušková","kontakt na inzeráte",P_+"dertour-sk/O5393879"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:3,typ:"SMB",n:"Proveon Slovakia (Vodafone)",loc:"Košice, Štúrova 27",st:"g",uv:"FTPT",sig:"Klientsky servis Vodafone, iba prichádzajúce hovory, TPP aj skrátený úväzok, 6 až 10 €/h (27. 11.).",w:"inbound s dopredajom služieb, preveriť",link:P_+"proveon-slovakia/O5396032",
+ ceo:["Jozef Biroš","konateľ",OR("Proveon Slovakia")],hr:[["Mgr. Kristýna Kozlovská","kontakt na inzeráte, tel. +420 720 950 493",P_+"proveon-slovakia/O5396032"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:3,typ:"Korporát",n:"GymBeam",loc:"Košice, Rastislavova 93",st:"y",uv:"FT",sig:"Customer Care Agent (29. 10.), ale s maďarčinou. Veľký košický tím zákazníckej podpory.",link:P_+"gymbeam/O4660971",
+ ceo:["Dalibor Cicman","zakladateľ a CEO, konateľ",OR("GymBeam")],hr:[["Natália Olexa","kontakt na inzeráte",P_+"gymbeam/O4660971"]],mail:["info@gymbeam.com"],mn:"všeobecná, osobný formát firma nezverejňuje"},
+{seg:3,typ:"Korporát",n:"Kooperativa poisťovňa",loc:"Košice",st:"y",uv:"PT",sig:"Operátor/ka klientskeho servisu aj na skrátený úväzok, Košice (inzerát 4/2024). Teraz len obchodné pozície.",w:"v starom inzeráte provízie za dopredaj",ceo:null,hr:[],mail:[],mn:"kontakt cez koop.sk"},
+{seg:3,typ:"Korporát",n:"Deutsche Telekom Services Europe",loc:"Košice",st:"y",uv:"FT",sig:"Nabera v Košiciach, ale finančné a IT pozície, často s nemčinou.",
+ ceo:["Ing. Marek Rešovský","konateľ",OR("Deutsche Telekom Services Europe Slovakia")],hr:[],mail:["recruitment@telekom.com"],mn:"✔ všeobecná náborová adresa z inzerátov"},
+{seg:3,typ:"Korporát",n:"VSE (Energetika Slovensko)",loc:"Košice, Mlynská 31",st:"y",uv:"FT",sig:"Nabera technické a dátové pozície. VSE je zlúčená do Energetika Slovensko.",
+ ceo:["Mgr. Ing. Juraj Bayer, PhD.","predseda predstavenstva Energetika Slovensko",OR("Energetika Slovensko")],hr:[],mail:[],mn:"formát neoverený"},
+{seg:3,typ:"SMB",n:"MARTINA MK (Voňavý domov)",loc:"Košice",st:"g",uv:"FT",sig:"Back office a zákaznícka podpora eshopu, mail a telefón, 1 100 € (31. 10.).",link:P_+"martina-mk/O5383796",
+ ceo:["Martina Kronovetterová","zakladateľka a konateľka",OR("MARTINA MK")],hr:[],mail:[],mn:"reakcia cez inzerát"},
+{seg:3,typ:"SMB",n:"In Investments (BOOTY)",loc:"Košice, Alžbetina 31",st:"g",uv:"PT",sig:"Zákaznícka podpora a koordinácia ambasádoriek, skrátený úväzok od 500 € (12. 11.).",w:"ponúkajú aj dohodu a živnosť, trvať na TPP; SK aj HU trh",link:P_+"in-investments/O5389678",
+ ceo:["Lucia Bartóková","konateľka, zároveň kontakt na inzeráte",OR("In Investments")],hr:[],mail:[],mn:"reakcia cez inzerát"},
+{seg:3,typ:"SMB",n:"PUELLAvone",loc:"Košice, Rozvojová",st:"g",uv:"FT",sig:"Eshop rola ušitá na mieru, zákaznícka podpora je jedna z ciest (29. 10.).",w:"inzerát pripúšťa aj živnosť, trvať na TPP",link:P_+"puellavone/O5382975",
+ ceo:["Martin Švenk","zakladateľ a CEO, konateľ",OR("PUELLAvone")],hr:[["HR tím PUELLA","zverejnená náborová adresa","https://sk.linkedin.com/in/fricovaterezia"]],mail:["hr@puellavone.sk"],mn:"✔ zverejnila PUELLA"},
+{seg:3,typ:"Korporát",n:"LABAŠ",loc:"Košice, Textilná 1",st:"g",uv:"FT",sig:"Koordinátor/ka eshopu, Košice (9. 11.).",link:P_+"labas/O5387888",
+ ceo:["Miroslav Labaš","zakladateľ a konateľ",OR("LABAŠ")],hr:[["Ing. Mariana Peržeľová","kontakt na inzeráte",P_+"labas/O5387888"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:4,typ:"Korporát",n:"Crystal Call",loc:"plný home office",st:"g",uv:"FT",sig:"Zákaznícka linka pre bankové služby z domu, bez agresívneho predaja, 1 088 € (27. 11.).",w:"vyžaduje NBS certifikát",link:P_+"crystal-call/O5384262",
+ ceo:["Ing. Peter Kočí","predseda predstavenstva",OR("Crystal Call")],hr:[["Personálne oddelenie","tel. 0800 777 100",P_+"crystal-call/O5384262"]],mail:["sales@crystalcall.eu"],mn:"všeobecná firemná adresa"},
+{seg:4,typ:"SMB",n:"Webglobe",loc:"plný home office",st:"g",uv:"FT",sig:"Podpora zákazníkov cez mail, telefón a chat z domu, 1 300 € (11. 11.).",w:"aj víkendové zmeny",link:P_+"webglobe/O5388769",
+ ceo:["Giacomo Tognoni","predseda predstavenstva",OR("Webglobe")],hr:[["Sofia Zavacká","kontakt na inzeráte",P_+"webglobe/O5388769"]],mail:["info@webglobe.com"],mn:"všeobecná firemná adresa"},
+{seg:4,typ:"Korporát",n:"Konecta Slovakia (Vodafone)",loc:"plný home office",st:"g",uv:"FT",sig:"Vodafone inbound z domu, od 1 150 €, nástup 4. 1. 2027 (18. 11.).",w:"inbound s dopredajom, zmeny 6 až 23 h aj víkendy",link:P_+"konecta-slovakia/O5392294",
+ ceo:["Jan Nedělník","konateľ, GM Konecta CZ, HU, SK",OR("Konecta Slovakia")],hr:[["Michaela Pitschmann","recruiterka, kontakt na inzeráte","https://sk.linkedin.com/in/michaela-pitschmann-587993137"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:4,typ:"Korporát",n:"ESET",loc:"plný home office",st:"y",uv:"FT",sig:"Global Technical Support Engineer z domu (11/2026). Technická rola v angličtine.",link:P_+"eset/O5252666",
+ ceo:["Ing. Richard Marko","konateľ",OR("ESET, spol.")],hr:[["Lenka Vladovičová","kontakt na inzeráte",P_+"eset/O5252666"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:5,typ:"Verejný",n:"Inovačné centrum Košického kraja",loc:"Košice, Strojárenská",st:"g",uv:"FT",sig:"Event koordinátor/ka, 1 400 € (28. 10.).",link:P_+"inovacne-centrum-kosickeho-kraja/O5382331",
+ ceo:["Peter Breyl","generálny riaditeľ","https://www.teraz.sk/ekonomika/inovacne-centrum-kosickeho-kraja-zi/839004-clanok.html"],hr:[],mail:[],mn:"reakcia cez inzerát"},
+{seg:5,typ:"Verejný",n:"K13 Košické kultúrne centrá",loc:"Košice, Kulturpark",st:"y",uv:"NA",sig:"Nabera čašník, barista, upratovanie (11/2026). Nie jej rola, ale kultúrny program áno.",link:P_+"k-13-kosicke-kulturne-centra/O5393215",
+ ceo:["JUDr. Tomáš Petraško","riaditeľ","https://crz.gov.sk//data/att/3491738.pdf"],hr:[["Lukáš Kvietok","kontakt na inzeráte",P_+"k-13-kosicke-kulturne-centra/O5393215"]],mail:["office@k13.sk"],mn:"✔ zverejnila K13"},
+{seg:5,typ:"Verejný",n:"Mesto Košice",loc:"Košice, Trieda SNP 48/A",st:"y",uv:"FT",sig:"Výberové konania na sociálne pozície (napr. terénny sociálny pracovník, 3/2026).",
+ ceo:["Ing. Jaroslav Polaček","primátor","https://www.crz.gov.sk//data/att/4376736.pdf"],hr:[],mail:[],mn:"formát neoverený"},
+{seg:5,typ:"Verejný",n:"Košický samosprávny kraj",loc:"Košice, Nám. Maratónu mieru 1",st:"w",uv:"NA",sig:"Inzerát nenájdený. Zriaďovateľ divadiel, galérií a ICKK.",
+ ceo:["Ing. Rastislav Trnka","predseda","https://www.crz.gov.sk//data/att/5603124.pdf"],hr:[],mail:["rastislav.trnka@vucke.sk"],mn:"✔ formát meno.priezvisko@vucke.sk zverejnený krajom"},
+{seg:5,typ:"Verejný",n:"Technická univerzita v Košiciach",loc:"Košice, Letná 9",st:"y",uv:"FT",sig:"Nabera, ale vrátnik a informátor (pred mesiacom).",ceo:null,hr:[],mail:[],mn:"formát neoverený"},
+{seg:5,typ:"Verejný",n:"BUSINESS KOŠICE, n.o.",loc:"Košice",st:"y",uv:"FT",sig:"Data Analyst pre projekt Inovatívne Košice 2030 (11/2026). Iná pozícia.",ceo:null,hr:[],mail:[],mn:"formát neoverený"},
+{seg:5,typ:"Verejný",n:"Národné divadlo Košice",loc:"Košice, Hlavná 58",st:"w",uv:"NA",sig:"Inzerát nenájdený. Divadelné vzdelanie a lektorstvo sú jej silná karta.",
+ ceo:["Mgr. art. Andrej Šoth, ArtD.","generálny riaditeľ","https://crz.gov.sk//data/att/5499488.pdf"],hr:[],mail:["podatelna@sdke.sk"],mn:"✔ zverejnilo divadlo"},
+{seg:5,typ:"Verejný",n:"Východoslovenská galéria",loc:"Košice, Hlavná 27",st:"w",uv:"NA",sig:"Inzerát nenájdený. Lektorské a komunitné programy.",
+ ceo:["Mgr. art. Dorota Kenderová, ArtD.","riaditeľka","https://www.crz.gov.sk//data/att/5663121.pdf"],hr:[],mail:[],mn:"formát neoverený"},
+{seg:5,typ:"Nezisková",n:"Tabačka Kulturfabrik",loc:"Košice, Gorkého",st:"w",uv:"NA",sig:"Inzerát nenájdený. Nezávislé kultúrne centrum.",ceo:null,hr:[],mail:[],mn:"kontakt cez tabacka.sk"},
+{seg:5,typ:"Verejný",n:"Bábkové divadlo v Košiciach",loc:"Košice, Tajovského",st:"w",uv:"NA",sig:"Inzerát nenájdený. Detské divadlo, sedí na jej skúsenosti s deťmi.",ceo:null,hr:[],mail:[],mn:"kontakt cez babkovedivadlo.sk"},
+{seg:6,typ:"Korporát",n:"Uniconn Technology Slovakia",loc:"Košice, Barca",st:"g",uv:"FT",sig:"Koordinátor/ka ľudských zdrojov a administratívy, HR Generalist (20. 11.).",link:P_+"uniconn-technology-slovakia/O5217653",
+ ceo:["Danqing Liu","konateľ",OR("Uniconn Technology")],hr:[["Róbert Kiss","kontakt na inzeráte",P_+"uniconn-technology-slovakia/O5217653"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:6,typ:"Verejný",n:"UVLF Košice",loc:"Košice, Komenského 73",st:"g",uv:"FT",sig:"Personálna agenda (9. 11.).",link:P_+"univerzita-veterinarskeho-lekarstva-v-kosiciach/O5285570",
+ ceo:["prof. MVDr. Jozef Nagy, PhD.","rektor","https://www.uvlf.sk/en/organisation-structure/rectorate/the-services-of-the-rector"],hr:[["Mgr. Veronika Petarčík","kontakt na inzeráte",P_+"univerzita-veterinarskeho-lekarstva-v-kosiciach/O5285570"],["JUDr. Viera Jančíková","vedúca právneho a personálneho oddelenia","https://www.uvlf.sk/en/organisation-structure/rectorate/the-services-of-the-rector/legal-affairs-and-human-resources-department"]],
+ mail:["veronika.petarcik@uvlf.sk","viera.jancikova@uvlf.sk"],mn:"✔ formát meno.priezvisko overený na webe UVLF"},
+{seg:6,typ:"Korporát",n:"Siemens Healthineers (Košice)",loc:"Košice",st:"w",uv:"NA",sig:"Inzerát na HR nenájdený, v Košiciach hlavne IT.",
+ ceo:["Ing. Vladimír Šolík","konateľ Siemens Healthcare s.r.o.",OR("Siemens Healthcare")],hr:[],mail:[],mn:"formát neoverený"},
+{seg:6,typ:"Korporát",n:"U. S. Steel Košice",loc:"Košice, Šaca",st:"w",uv:"NA",sig:"Inzerát na HR nenájdený. Najväčší zamestnávateľ v meste.",
+ ceo:["RNDr. Miroslav Kiraľvarga, MBA","konateľ a viceprezident pre vonkajšie vzťahy","https://crz.gov.sk//data/att/5442313.pdf"],hr:[],mail:[],mn:"formát neoverený"},
+{seg:7,typ:"Agentúra",n:"Lugera & Maklér",loc:"Košice",st:"g",uv:"FT",sig:"Recruiter pre Košice, od 1 200 € plus bonusy (30. 10.).",w:"aktívne telefonické oslovovanie kandidátov (nábor, nie predaj)",link:P_+"lugera-makler/O5383552",
+ ceo:["Rastislav Grznár","konateľ",OR("Lugera")],hr:[["Ing. Monika Voláková","kontakt na inzeráte, tel. +421 905 825 585",P_+"lugera-makler/O5383552"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:7,typ:"Agentúra",n:"TRANSFER personálna agentúra",loc:"Košice, Moldavská cesta 51",st:"g",uv:"FT",sig:"Recruiter/ka Košice, 1 155 až 1 500 € (23. 11.).",link:P_+"transfer-personalna-agentura/O5393851",
+ ceo:null,hr:[["Daniel Gazdačko","kontakt na inzeráte, tel. +421 948 925 330",P_+"transfer-personalna-agentura/O5393851"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:7,typ:"Agentúra",n:"GoodWill Recruitment",loc:"Košice, Letná 27",st:"y",uv:"FT",sig:"Zákaznícke a logistické pozície pre klientov v Košiciach (11/2026).",link:P_+"goodwill-recruitment/O5388075",
+ ceo:["Mgr. Jakub Smržík, Ing. Tomáš Kostura","konatelia",OR("GoodWill Recruitment")],hr:[],mail:[],mn:"reakcia cez inzerát"},
+{seg:7,typ:"Agentúra",n:"HEADSCOUT",loc:"Košice, Letná 27",st:"y",uv:"FT",sig:"Nabera pre klientov, teraz stavebné pozície Košice (25. 11.).",link:P_+"headscout/O5394977",
+ ceo:["Mgr. Ondrej Ivan","konateľ",OR("HEADSCOUT")],hr:[["Mgr. Anna Beťková","kontakt na inzeráte",P_+"headscout/O5394977"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:7,typ:"Agentúra",n:"Aduco",loc:"Košice, Mlynská 28",st:"y",uv:"FT",sig:"HR a výrobné pozície pre klientov (27. 11.).",link:P_+"aduco/O5367311",
+ ceo:["Ing. Andrea Bagošová","konateľka, zároveň kontakt na inzeráte",OR("Aduco")],hr:[],mail:[],mn:"reakcia cez inzerát"},
+{seg:7,typ:"Agentúra",n:"Manuvia (Telekom Kontakt)",loc:"Košice, Poľská 4",st:"y",uv:"FT",sig:"Operátor/ka Telekom Kontakt, nástup 1. 1. 2027 (24. 11.).",w:"časť mzdy viazaná na plnenie plánov, riziko predaja",link:P_+"partneri-slovak-telekom-telekom-kontakt-a-telekom-biznis/O5394391",
+ ceo:["Ing. Róbert Gaboš","konateľ",OR("Manuvia")],hr:[["Katarína Bartková","kontakt na inzeráte",P_+"partneri-slovak-telekom-telekom-kontakt-a-telekom-biznis/O5394391"]],mail:[],mn:"reakcia cez inzerát"},
+{seg:7,typ:"Agentúra",n:"Grafton Slovakia",loc:"Košice a Prešov",st:"y",uv:"FT",sig:"Pracovník zákazníckej podpory (Banská Bystrica, 11/2026), v Košiciach obchodné pozície.",
+ ceo:["Martin Malo","konateľ",OR("Grafton Slovakia")],hr:[],mail:[],mn:"formát neoverený"}
+];
+const OUT=[["UNIQA","telesales pozície"],["SALESROUTE","telefonický predaj z domu"],["ALTVEX","zákaznícky servis s predajom"],["brainit.sk","sales cez telefón"],["O2 call centrum","mzda podľa výkonu v predaji"],["A&A Telepartners","len živnosť"],["TELOMAR","DPP"],["EURO-VAT autodiely","živnosť a odborné znalosti dielov"],["Fpt Slovakia","nemčina"],["Cesta von, Habitat, Nadácia Spolu s odvahou","Bratislava, home office len čiastočne"],["Doklado, Websupport","Bratislava"],["Projekt DOM.ov, Dobrý anjel, Persona Grata, Lepšia Práca","mimo Košíc"]];
+const lab={g:"nabera",y:"čiastočne",w:"bez inzerátu"};
+const UVL={PT:"PART TIME",FT:"FULL TIME",FTPT:"FT + PT",NA:"úväzok neuvedený"};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=p=>`<div class="pp"><b>${e(p[0])}</b><small>${e(p[1])}</small><a href="${e(p[2])}" target="_blank" rel="noopener">${/linkedin/.test(p[2])?'LinkedIn':/orsr/.test(p[2])?'Obchodný register':/profesia/.test(p[2])?'inzerát':'zdroj'}</a></div>`;
+const nC=R.filter(r=>r.ceo).length,nH=R.filter(r=>r.hr.length).length;
+document.getElementById('ttl').textContent=`Nikola: ${R.length} firiem, vedenie dohľadané pri ${nC} a HR pri ${nH}`;
+const cols=["Korporát","SMB","Nezisková","Verejný","Agentúra"];
+let h='<div class="h">Segment</div>'+cols.map(c=>`<div class="h" style="text-align:right">${c}</div>`).join('');
+for(const k in S){h+=`<div>${S[k]}</div>`+cols.map(c=>{const a=R.filter(r=>r.seg==k&&r.typ==c);return `<div><div class="n">${a.length||''}</div><div class="dots">${a.map(r=>`<i class="d ${r.st}"></i>`).join('')}</div></div>`}).join('')}
+document.getElementById('mx').innerHTML=h;
+document.getElementById('out').innerHTML=OUT.map(o=>`<div><b>${e(o[0])}</b>${e(o[1])}</div>`).join('');
+const seg=document.getElementById('seg'),uvs=document.getElementById('uvs');
+seg.innerHTML='<option value="">Všetky segmenty</option>'+Object.entries(S).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const f={st:null};
+const PS=[["nova","Neoslovená"],["oslovena","Oslovená"],["odpoved","Odpovedali"],["pohovor","Pohovor"],["ponuka","Ponuka"],["zamietnuta","Zamietnutá"],["odlozena","Odložená"]];
+const id=r=>r.n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60);
+const KEY='nikola-crm';
+let C={},LS=null;
+try{LS=window.localStorage}catch(_){}
+try{C=JSON.parse(LS?.getItem(KEY)||'{}')}catch(_){C={}}
+const ps=document.getElementById('ps');
+ps.insertAdjacentHTML('beforeend',PS.map(([k,v])=>`<option value="${k}">${v}</option>`).join(''));
+function crmCell(r){const k=id(r),c=C[k]||{};const s=c.s||'nova';
+return `<div class="crm" data-k="${k}" data-s="${s}"><select aria-label="Postup">${PS.map(([v,l])=>`<option value="${v}"${v==s?' selected':''}>${l}</option>`).join('')}</select><input type="date" aria-label="Ďalší krok" value="${e(c.d||'')}"><textarea aria-label="Poznámka" placeholder="Poznámka">${e(c.p||'')}</textarea><span class="sv">${c.u?'uložené '+e(c.u):''}</span></div>`}
+function pipe(){document.getElementById('pipe').innerHTML=PS.map(([k,l])=>`<span>${l}<b>${R.filter(r=>(C[id(r)]?.s||'nova')==k).length}</b></span>`).join('')}
+function save(k,box){const c={s:box.querySelector('select').value,d:box.querySelector('input').value,p:box.querySelector('textarea').value.slice(0,2000),u:new Date().toLocaleString('sk-SK',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})};
+C[k]=c;box.dataset.s=c.s;const sv=box.querySelector('.sv');
+try{LS?.setItem(KEY,JSON.stringify(C));sv.textContent='uložené '+c.u}catch(_){sv.textContent='neuložené, prehliadač blokuje úložisko'}
+pipe()}
+document.addEventListener('click',async ev=>{const c=ev.target.closest('.cp');if(!c)return;const m=c.dataset.m;try{await navigator.clipboard.writeText(m)}catch(_){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}c.classList.add('ok');const o=c.textContent;c.textContent='skopírované ♥';setTimeout(()=>{c.textContent=o;c.classList.remove('ok')},1200)});
+document.addEventListener('change',ev=>{const box=ev.target.closest('.crm');if(box)save(box.dataset.k,box)});
+function csvOut(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const rows=[["Segment","Typ","Firma","Lokalita","Nabera","Úväzok","CEO","HR","Mail","Signál","Inzerát","Postup","Ďalší krok","Poznámka"]].concat(R.map(r=>{const c=C[id(r)]||{};return [S[r.seg],r.typ,r.n,r.loc,lab[r.st],UVL[r.uv],r.ceo?r.ceo[0]+', '+r.ceo[1]:'',r.hr.map(x=>x[0]+', '+x[1]).join(' | '),r.mail.join(', '),r.sig+(r.w?' Pozor: '+r.w:''),r.link||'',(PS.find(p=>p[0]==(c.s||'nova'))||[])[1],c.d||'',c.p||'']}));
+return '﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')}
+const dlf=(name,data,type)=>{const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const csvB=document.getElementById('csv');csvB.hidden=false;
+csvB.addEventListener('click',()=>dlf('nikola-crm.csv',csvOut(),'text/csv;charset=utf-8'));
+document.getElementById('bak').addEventListener('click',()=>dlf('nikola-crm-zaloha-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(C,null,1),'application/json'));
+document.getElementById('res').addEventListener('change',async ev=>{const fl=ev.target.files[0];if(!fl)return;try{const n=JSON.parse(await fl.text());if(typeof n!='object'||!n||Array.isArray(n))throw 0;C=n;try{LS?.setItem(KEY,JSON.stringify(C))}catch(_){}pipe();draw();alertBox('Záloha obnovená ♥')}catch(_){alertBox('Súbor nie je platná záloha')}ev.target.value=''});
+function alertBox(t){const s=document.getElementById('cnt');const o=s.textContent;s.textContent=t;setTimeout(()=>s.textContent=o,2000)}
+const tb=document.getElementById('tb'),q=document.getElementById('q'),cnt=document.getElementById('cnt');
+function mailCell(r){const m=r.mail.map(x=>`<button class="cp" data-m="${e(x)}" title="Kliknutím skopíruješ">${e(x)}</button>`).join('');return (m||'<span class="none">bez adresy</span>')+`<span class="mnote">${e(r.mn||'')}</span>`}
+function draw(){
+const t=q.value.trim().toLowerCase();
+const a=R.filter(r=>(!seg.value||r.seg==seg.value)&&(!uvs.value||(uvs.value=='PT'?/PT/.test(r.uv):r.uv=='FT'))&&(!f.st||r.st==f.st)&&(!ps.value||(C[id(r)]?.s||'nova')==ps.value)&&(!t||(JSON.stringify(r)+JSON.stringify(C[id(r)]||{})).toLowerCase().includes(t)));
+tb.innerHTML=a.map(r=>`<tr><td class="firm">${e(r.n)}<small>${e(r.loc)} · ${e(r.typ)} · ${e(S[r.seg])}</small><span class="uv ${r.uv}">${UVL[r.uv]}</span></td><td><span class="st"><i class="d ${r.st}"></i>${lab[r.st]}</span></td><td>${r.ceo?P(r.ceo):'<span class="none">dohľadávam</span>'}</td><td>${r.hr.length?r.hr.map(P).join(''):'<span class="none">dohľadávam</span>'}</td><td>${mailCell(r)}</td><td>${e(r.sig)}${r.w?`<span class="warn">⚠ ${e(r.w)}</span>`:''}${r.link?` <a href="${e(r.link)}" target="_blank" rel="noopener">inzerát</a>`:''}</td><td>${crmCell(r)}</td></tr>`).join('');
+cnt.textContent=`${a.length} z ${R.length} firiem · nabera ${a.filter(r=>r.st=='g').length}`;
+}
+document.querySelectorAll('.pet[data-f]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.f,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f[k]=on?b.dataset.v:null;draw()}));
+q.addEventListener('input',draw);seg.addEventListener('change',draw);ps.addEventListener('change',draw);uvs.addEventListener('change',draw);
+pipe();
+draw();
+}
+</script>
+</body>
+</html>
